@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkbit Sistemas | Criação de Sites & Sistemas Web Sob Medida</title>
+  <meta name="description" content="Transformamos processos em sistemas inteligentes e sites de alta performance. Fale com a Arkbit Sistemas pelo WhatsApp (31) 97214-8479." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração Customizada do Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            nexa: {
+              bg: '#070B14',
+              surface: '#0D1424',
+              card: '#11192E',
+              cyan: '#00E5FF',
+              blue: '#3B82F6',
+              indigo: '#6366F1'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos Base e Efeitos Tecnológicos */
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Grade Tecnológica de Fundo */
+    .tech-grid {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    }
+
+    /* Efeito Glassmorphism */
+    .glass-card {
+      background: rgba(13, 20, 36, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(59, 130, 246, 0.18);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 229, 255, 0.45);
+      box-shadow: 0 12px 40px -10px rgba(0, 229, 255, 0.16);
+      transform: translateY(-4px);
+    }
+
+    /* Texto Gradiente */
+    .text-gradient {
+      background: linear-gradient(135deg, #00E5FF 0%, #3B82F6 55%, #818CF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Animação de Revelação ao Rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulso do Botão Flutuante WhatsApp */
+    @keyframes whatsapp-ring {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+    .whatsapp-pulse {
+      animation: whatsapp-ring 2.4s infinite;
+    }
+
+    /* Animação de Fluxo de Dados nas Linhas SVG */
+    @keyframes dash-flow {
+      to {
+        stroke-dashoffset: -36;
+      }
+    }
+    .svg-flow-line {
+      stroke-dasharray: 6 6;
+      animation: dash-flow 1.4s linear infinite;
+    }
+    .svg-flow-line-reverse {
+      stroke-dasharray: 6 6;
+      animation: dash-flow 1.8s linear infinite reverse;
+    }
+
+    /* Scrollbar Personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00E5FF;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-nexa-cyan selection:text-nexa-bg">
+
+  <!-- 1) FUNDO ANIMADO HTML5 CANVAS: REDE DE CONEXÕES BRILHANTES -->
+  <canvas id="network-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Luzes Ambientais de Fundo (Glows) -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 -left-32 w-96 h-96 bg-nexa-cyan/10 rounded-full blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] bg-nexa-blue/10 rounded-full blur-[140px]"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-[130px]"></div>
+  </div>
+
+  <!-- =========================================================
+       1. CABEÇALHO (NAVBAR) FIXO
+  ========================================================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-white/5 bg-[#070B14]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo Geométrica Arkbit Sistemas -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-nexa-cyan/20 to-nexa-blue/20 border border-nexa-cyan/40 group-hover:border-nexa-cyan transition-all shadow-[0_0_20px_rgba(0,229,255,0.2)]">
+            <!-- SVG Geométrico Exclusivo Arkbit (Arquitetura + Bit) -->
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 25L16 7L25 25" stroke="#00E5FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10.5 19H21.5" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="14.2" y="22.5" width="3.6" height="3.6" rx="1" fill="#00E5FF"/>
+              <circle cx="25" cy="8" r="2.1" fill="#00E5FF"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-extrabold tracking-tight text-white leading-none">
+              ARKBIT <span class="text-nexa-cyan">SISTEMAS</span>
+            </span>
+            <span class="font-mono text-[10px] tracking-widest text-slate-400 uppercase mt-1">
+              Web &amp; Software Architecture
+            </span>
+          </div>
+        </a>
+
+        <!-- Links Desktop -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-nexa-cyan transition-colors">Início</a>
+          <a href="#conexao" class="text-sm font-medium text-slate-300 hover:text-nexa-cyan transition-colors">Conexão</a>
+          <a href="#servicos" class="text-sm font-medium text-slate-300 hover:text-nexa-cyan transition-colors">Serviços</a>
+          <a href="#solucoes" class="text-sm font-medium text-slate-300 hover:text-nexa-cyan transition-colors">Soluções</a>
+          <a href="#diferenciais" class="text-sm font-medium text-slate-300 hover:text-nexa-cyan transition-colors">Diferenciais</a>
+          <a href="#contato" class="text-sm font-medium text-slate-300 hover:text-nexa-cyan transition-colors">Contato</a>
+        </nav>
+
+        <!-- Botão CTA Desktop -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="https://wa.me/5531972148479?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Arkbit%20Sistemas%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-nexa-bg bg-gradient-to-r from-nexa-cyan to-nexa-blue hover:brightness-110 transition-all shadow-[0_0_25px_rgba(0,229,255,0.35)]">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+
+        <!-- Botão Hambúrguer Mobile -->
+        <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-nexa-cyan hover:bg-white/5 border border-white/10 transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Expansível -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0A101E]/95 backdrop-blur-2xl border-b border-nexa-cyan/20">
+      <div class="px-4 pt-3 pb-6 space-y-2">
+        <a href="#inicio" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-nexa-cyan/10 hover:text-nexa-cyan">Início</a>
+        <a href="#conexao" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-nexa-cyan/10 hover:text-nexa-cyan">Conexão Empresa &amp; Cliente</a>
+        <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-nexa-cyan/10 hover:text-nexa-cyan">Serviços</a>
+        <a href="#solucoes" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-nexa-cyan/10 hover:text-nexa-cyan">Soluções</a>
+        <a href="#diferenciais" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-nexa-cyan/10 hover:text-nexa-cyan">Diferenciais</a>
+        <a href="#contato" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-nexa-cyan/10 hover:text-nexa-cyan">Contato</a>
+        <div class="pt-3">
+          <a href="https://wa.me/5531972148479?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Arkbit%20Sistemas%20e%20gostaria%20de%20um%20or%C3%A7amento."
+             target="_blank" rel="noopener noreferrer"
+             class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-base font-bold text-nexa-bg bg-gradient-to-r from-nexa-cyan to-nexa-blue">
+            Falar no WhatsApp: (31) 97214-8479
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. SEÇÃO HERO (DESTAQUE PRINCIPAL)
+  ========================================================= -->
+  <section id="inicio" class="relative tech-grid pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-white/5 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Coluna de Texto (7 cols) -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          <!-- Badge Tecnológico -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-nexa-cyan/10 border border-nexa-cyan/30 text-nexa-cyan font-mono text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-nexa-cyan animate-ping"></span>
+            Desenvolvimento Web &amp; Sistemas Sob Medida
+          </div>
+
+          <!-- Título de Impacto -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Transformamos processos em <span class="text-gradient">sistemas inteligentes</span> e sites de alta performance.
+          </h1>
+
+          <!-- Subtítulo Persuasivo -->
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            A <strong class="text-white font-semibold">Arkbit Sistemas</strong> projeta plataformas web modernas, painéis administrativos sob medida e sites estratégicos para empresas que desejam escalar vendas, automatizar o atendimento e transmitir autoridade digital.
+          </p>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="https://wa.me/5531972148479?text=Ol%C3%A1%20Arkbit%20Sistemas!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20o%20meu%20projeto."
+               target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl text-base font-bold text-nexa-bg bg-gradient-to-r from-nexa-cyan to-nexa-blue hover:brightness-110 transition-all shadow-[0_0_30px_rgba(0,229,255,0.35)]">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              Solicitar Orçamento no WhatsApp
+            </a>
+
+            <a href="#solucoes"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl text-base font-semibold text-white bg-white/5 hover:bg-white/10 border border-white/15 hover:border-nexa-cyan/40 transition-all">
+              Conhecer Soluções
+              <svg class="w-4 h-4 text-nexa-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Indicadores Rápidos -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-mono text-xl sm:text-2xl font-bold text-nexa-cyan">99.9%</p>
+              <p class="text-xs text-slate-400">Disponibilidade Cloud</p>
+            </div>
+            <div>
+              <p class="font-mono text-xl sm:text-2xl font-bold text-white">100%</p>
+              <p class="text-xs text-slate-400">Sob Medida &amp; Responsivo</p>
+            </div>
+            <div>
+              <p class="font-mono text-xl sm:text-2xl font-bold text-nexa-blue">24/7</p>
+              <p class="text-xs text-slate-400">Automação &amp; WhatsApp</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2) ILUSTRAÇÃO VETORIAL ANIMADA E INTERATIVA: ECOSSISTEMA EMPRESA <-> CLIENTE (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="relative animate-float">
+            <!-- Brilho atrás do ecossistema -->
+            <div class="absolute -inset-1.5 bg-gradient-to-r from-nexa-cyan via-nexa-blue to-indigo-500 rounded-3xl blur-md opacity-30"></div>
+
+            <!-- Janela Interativa do Ecossistema Arkbit -->
+            <div class="relative rounded-3xl bg-[#0B1120]/90 backdrop-blur-xl border border-nexa-cyan/35 shadow-2xl overflow-hidden">
+              <!-- Barra Superior da Janela -->
+              <div class="flex items-center justify-between px-5 py-3.5 bg-[#0F172A] border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="font-mono text-xs text-slate-300">arkbit://empresa-cliente</span>
+                <span class="px-2 py-0.5 rounded bg-nexa-cyan/15 text-nexa-cyan font-mono text-[10px] border border-nexa-cyan/30">SYNC ATIVO</span>
+              </div>
+
+              <!-- Diagrama SVG Interativo Empresa <-> Cliente -->
+              <div class="p-4 sm:p-5">
+                <div class="relative rounded-2xl bg-[#070B14] border border-nexa-blue/25 p-2 overflow-hidden">
+                  <svg viewBox="0 0 420 275" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.35" />
+                        <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="lineGradCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#00E5FF" />
+                        <stop offset="100%" stop-color="#3B82F6" />
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Aura Central -->
+                    <circle cx="210" cy="138" r="76" fill="url(#coreGlow)" />
+                    <circle cx="210" cy="138" r="56" stroke="#00E5FF" stroke-opacity="0.18" stroke-dasharray="4 4" />
+
+                    <!-- Linhas Base de Conexão -->
+                    <path d="M90 62 C145 62, 155 118, 175 125" stroke="#1E293B" stroke-width="2" />
+                    <path d="M90 214 C145 214, 155 158, 175 150" stroke="#1E293B" stroke-width="2" />
+                    <path d="M330 62 C275 62, 265 118, 245 125" stroke="#1E293B" stroke-width="2" />
+                    <path d="M330 214 C275 214, 265 158, 245 150" stroke="#1E293B" stroke-width="2" />
+
+                    <!-- Fluxos de Dados Luminosos Animados -->
+                    <path d="M90 62 C145 62, 155 118, 175 125" stroke="#00E5FF" stroke-width="2.2" class="svg-flow-line" />
+                    <path d="M90 214 C145 214, 155 158, 175 150" stroke="#3B82F6" stroke-width="2.2" class="svg-flow-line-reverse" />
+                    <path d="M330 62 C275 62, 265 118, 245 125" stroke="#25D366" stroke-width="2.2" class="svg-flow-line-reverse" />
+                    <path d="M330 214 C275 214, 265 158, 245 150" stroke="#00E5FF" stroke-width="2.2" class="svg-flow-line" />
+
+                    <!-- NÓ CENTRAL: ARKBIT CORE (SUA EMPRESA) -->
+                    <g transform="translate(164, 96)">
+                      <rect x="0" y="0" width="92" height="84" rx="18" fill="#0F172A" stroke="#00E5FF" stroke-width="2" />
+                      <circle cx="46" cy="30" r="14" fill="#00E5FF" fill-opacity="0.15" stroke="#00E5FF" stroke-width="1.5" />
+                      <path d="M40 36L46 23L52 36M42.5 31.5H49.5" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <text x="46" y="58" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800">ARKBIT CORE</text>
+                      <text x="46" y="71" text-anchor="middle" fill="#00E5FF" font-family="JetBrains Mono, monospace" font-size="8">SUA EMPRESA</text>
+                    </g>
+
+                    <!-- NÓ SUPERIOR ESQUERDO: PAINEL ADMIN -->
+                    <g transform="translate(14, 26)">
+                      <rect x="0" y="0" width="84" height="68" rx="14" fill="#0D1424" stroke="#3B82F6" stroke-width="1.5" />
+                      <rect x="28" y="12" width="28" height="18" rx="3" stroke="#3B82F6" stroke-width="1.6" />
+                      <path d="M33 24L38 19L42 22L49 16" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" />
+                      <text x="42" y="45" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Painel Gestão</text>
+                      <text x="42" y="57" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7.5">Tempo Real</text>
+                    </g>
+
+                    <!-- NÓ INFERIOR ESQUERDO: LOJA / SITE WEB -->
+                    <g transform="translate(14, 180)">
+                      <rect x="0" y="0" width="84" height="68" rx="14" fill="#0D1424" stroke="#00E5FF" stroke-width="1.5" />
+                      <circle cx="42" cy="21" r="9" stroke="#00E5FF" stroke-width="1.6" />
+                      <path d="M33 21H51M42 12C44.5 14.5 45.8 17.7 45.8 21C45.8 24.3 44.5 27.5 42 30C39.5 27.5 38.2 24.3 38.2 21C38.2 17.7 39.5 14.5 42 12Z" stroke="#00E5FF" stroke-width="1.2" />
+                      <text x="42" y="45" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Site &amp; Loja</text>
+                      <text x="42" y="57" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7.5">Vendas 24/7</text>
+                    </g>
+
+                    <!-- NÓ SUPERIOR DIREITO: WHATSAPP API -->
+                    <g transform="translate(322, 26)">
+                      <rect x="0" y="0" width="84" height="68" rx="14" fill="#0D1424" stroke="#25D366" stroke-width="1.5" />
+                      <circle cx="42" cy="21" r="9" fill="#25D366" fill-opacity="0.18" stroke="#25D366" stroke-width="1.6" />
+                      <path d="M38 21L41 24L46 18" stroke="#25D366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      <text x="42" y="45" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">WhatsApp</text>
+                      <text x="42" y="57" text-anchor="middle" fill="#25D366" font-family="JetBrains Mono, monospace" font-size="7.5">Automático</text>
+                    </g>
+
+                    <!-- NÓ INFERIOR DIREITO: CELULAR DO CLIENTE -->
+                    <g transform="translate(322, 180)">
+                      <rect x="0" y="0" width="84" height="68" rx="14" fill="#0D1424" stroke="#818CF8" stroke-width="1.5" />
+                      <rect x="35" y="11" width="14" height="22" rx="3" stroke="#818CF8" stroke-width="1.6" />
+                      <circle cx="42" cy="29" r="1.2" fill="#00E5FF" />
+                      <text x="42" y="45" text-anchor="middle" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700">Clientes</text>
+                      <text x="42" y="57" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="7.5">App &amp; Mobile</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Barra de Status Interativa abaixo do Diagrama -->
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#111A2E]/90 border border-white/10">
+                  <div class="text-center sm:text-left">
+                    <p id="terminal-status" class="font-mono text-xs text-nexa-cyan">⚡ Conexão Empresa ↔ Cliente ativa (38ms)</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Pedidos, agendamentos e mensagens sincronizados</p>
+                  </div>
+                  <button id="simulate-btn" class="shrink-0 px-3.5 py-2 rounded-xl bg-nexa-cyan/15 hover:bg-nexa-cyan/25 text-nexa-cyan font-mono text-xs font-semibold border border-nexa-cyan/35 transition-all">
+                    Simular Fluxo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3) SEÇÃO DEDICADA: CONEXÃO INTELIGENTE (EMPRESA & CLIENTE)
+  ========================================================= -->
+  <section id="conexao" class="relative py-24 bg-[#080D19]/90 border-b border-white/5 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Cabeçalho da Seção -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-nexa-cyan bg-nexa-cyan/10 px-3.5 py-1.5 rounded-full border border-nexa-cyan/25">
+          Arquitetura de Relacionamento
+        </span>
+        <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-white">
+          Conexão Inteligente: <span class="text-gradient">Empresa &amp; Cliente</span>
+        </h2>
+        <p class="mt-4 text-slate-400 text-base sm:text-lg">
+          A <strong class="text-white">Arkbit Sistemas</strong> une arquitetura de software robusta e fluxo contínuo de dados para criar a ponte digital perfeita entre o atendimento do seu cliente e a gestão da sua empresa.
+        </p>
+      </div>
+
+      <!-- Painel Visual de Ponte Digital (3 Pilares Conectados) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+        <!-- Etapa 1: Ponto de Contato do Cliente -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <!-- Ilustração Vetorial: Cliente Conectado -->
+            <div class="h-40 rounded-2xl bg-[#070B14] border border-nexa-cyan/20 mb-6 flex items-center justify-center p-4 overflow-hidden">
+              <svg viewBox="0 0 260 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="52" cy="60" r="24" fill="#00E5FF" fill-opacity="0.1" stroke="#00E5FF" stroke-width="1.6" />
+                <circle cx="52" cy="53" r="6" stroke="#00E5FF" stroke-width="1.6" />
+                <path d="M41 70C43 64 61 64 63 70" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" />
+
+                <path d="M82 60H174" stroke="#00E5FF" stroke-width="2" class="svg-flow-line" />
+                <circle cx="128" cy="60" r="12" fill="#0D1424" stroke="#00E5FF" stroke-width="1.5" />
+                <path d="M124 60L127 63L133 57" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+
+                <rect x="180" y="32" width="44" height="56" rx="8" fill="#0F172A" stroke="#3B82F6" stroke-width="1.6" />
+                <path d="M190 48H214M190 58H208M190 68H212" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <span class="font-mono text-xs text-nexa-cyan">01. PONTO DE CONTATO</span>
+            <h3 class="text-xl font-bold text-white mt-1 mb-3">Experiência Fluida para o Cliente</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Seu cliente acessa seu site, catálogo ou agendamento pelo celular em segundos, faz pedidos ou solicita atendimento sem filas e sem burocracia.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 font-mono text-xs text-slate-300 flex items-center justify-between">
+            <span>Site • Catálogo • Link Bio</span>
+            <span class="text-nexa-cyan">1-Click</span>
+          </div>
+        </div>
+
+        <!-- Etapa 2: Núcleo de Sincronização Arkbit -->
+        <div class="glass-card rounded-3xl p-7 border-nexa-cyan/40 flex flex-col justify-between reveal">
+          <div>
+            <!-- Ilustração Vetorial: Hub Central de Dados -->
+            <div class="h-40 rounded-2xl bg-[#070B14] border border-nexa-blue/30 mb-6 flex items-center justify-center p-4 overflow-hidden">
+              <svg viewBox="0 0 260 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="130" cy="60" r="38" stroke="#00E5FF" stroke-opacity="0.25" stroke-dasharray="4 4" />
+                <circle cx="130" cy="60" r="24" fill="#00E5FF" fill-opacity="0.15" stroke="#00E5FF" stroke-width="2" />
+                <path d="M122 68L130 51L138 68M125 62H135" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+                <path d="M25 32L106 54" stroke="#00E5FF" stroke-width="1.8" class="svg-flow-line" />
+                <path d="M25 88L106 66" stroke="#3B82F6" stroke-width="1.8" class="svg-flow-line-reverse" />
+                <path d="M235 32L154 54" stroke="#25D366" stroke-width="1.8" class="svg-flow-line-reverse" />
+                <path d="M235 88L154 66" stroke="#00E5FF" stroke-width="1.8" class="svg-flow-line" />
+
+                <circle cx="25" cy="32" r="6" fill="#00E5FF" />
+                <circle cx="25" cy="88" r="6" fill="#3B82F6" />
+                <circle cx="235" cy="32" r="6" fill="#25D366" />
+                <circle cx="235" cy="88" r="6" fill="#818CF8" />
+              </svg>
+            </div>
+
+            <span class="font-mono text-xs text-nexa-blue">02. INTELIGÊNCIA &amp; AUTOMAÇÃO</span>
+            <h3 class="text-xl font-bold text-white mt-1 mb-3">Integração Instantânea via API</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Cada ação do cliente dispara notificações automáticas no WhatsApp, atualiza o estoque, registra o lançamento financeiro e organiza sua fila de atendimento.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 font-mono text-xs text-slate-300 flex items-center justify-between">
+            <span>Webhooks • WhatsApp • Cloud</span>
+            <span class="text-emerald-400">Tempo Real</span>
+          </div>
+        </div>
+
+        <!-- Etapa 3: Controle Total da Empresa -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <!-- Ilustração Vetorial: Dashboard Gerencial -->
+            <div class="h-40 rounded-2xl bg-[#070B14] border border-indigo-500/25 mb-6 flex items-center justify-center p-4 overflow-hidden">
+              <svg viewBox="0 0 260 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="35" y="20" width="190" height="80" rx="12" fill="#0F172A" stroke="#3B82F6" stroke-width="1.6" />
+                <rect x="50" y="64" width="18" height="24" rx="4" fill="#3B82F6" fill-opacity="0.5" />
+                <rect x="78" y="52" width="18" height="36" rx="4" fill="#3B82F6" fill-opacity="0.8" />
+                <rect x="106" y="40" width="18" height="48" rx="4" fill="#00E5FF" />
+                <path d="M142 74L162 56L178 64L206 38" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="206" cy="38" r="4" fill="#00E5FF" />
+              </svg>
+            </div>
+
+            <span class="font-mono text-xs text-indigo-400">03. GESTÃO &amp; ESCALA</span>
+            <h3 class="text-xl font-bold text-white mt-1 mb-3">Visão Completa do Seu Negócio</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Você acompanha faturamento, produtividade da equipe, histórico de clientes e métricas de crescimento em um painel limpo, seguro e acessível de qualquer lugar.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 font-mono text-xs text-slate-300 flex items-center justify-between">
+            <span>Dashboards • Relatórios • KPIs</span>
+            <span class="text-indigo-400">100% Controle</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SEÇÃO DE SERVIÇOS
+  ========================================================= -->
+  <section id="servicos" class="relative py-24 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Cabeçalho da Seção -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-nexa-cyan bg-nexa-cyan/10 px-3.5 py-1.5 rounded-full border border-nexa-cyan/25">
+          Nossas Especialidades
+        </span>
+        <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-white">
+          Soluções digitais completas para <span class="text-gradient">acelerar o seu negócio</span>
+        </h2>
+        <p class="mt-4 text-slate-400 text-base sm:text-lg">
+          Unimos design de alto impacto e engenharia de software moderna para criar ferramentas que realmente geram resultado.
+        </p>
+      </div>
+
+      <!-- Grid de 4 Serviços -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Card 1: Sites Institucionais & Landing Pages -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-nexa-cyan/10 border border-nexa-cyan/30 flex items-center justify-center text-nexa-cyan mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Sites Institucionais &amp; Landing Pages</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Design moderno, ultra rápido, otimizado para aparecer no Google (SEO) e focado em converter visitantes em clientes no seu WhatsApp.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between font-mono text-xs text-nexa-cyan">
+            <span>Alta Conversão</span>
+            <span>SEO Ready</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Sistemas Web Sob Medida -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-nexa-blue/10 border border-nexa-blue/30 flex items-center justify-center text-nexa-blue mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Sistemas Web Sob Medida</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Gestão financeira, controle de estoque, ordens de serviço, agendamentos online e painéis administrativos moldados exatamente à sua operação.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between font-mono text-xs text-nexa-blue">
+            <span>100% Personalizado</span>
+            <span>Nuvem</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Plataformas SaaS & Multiempresa -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Plataformas SaaS &amp; Multiempresa</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Sistemas escaláveis prontos para comercialização com login seguro, diferentes níveis de acesso, gestão de clientes e cobrança recorrente.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between font-mono text-xs text-indigo-400">
+            <span>Multi-Tenant</span>
+            <span>Escalável</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Automação & Integrações -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between reveal">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-6">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Automação &amp; Integrações</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Integração direta com WhatsApp, geração de relatórios automáticos, emissão de comprovantes e eliminação de tarefas manuais repetitivas.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between font-mono text-xs text-emerald-400">
+            <span>APIs &amp; Webhooks</span>
+            <span>Agilidade</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SEÇÃO DE SOLUÇÕES / PORTFÓLIO DE SISTEMAS INTERATIVO
+  ========================================================= -->
+  <section id="solucoes" class="relative py-24 bg-[#090E1A] border-y border-white/5 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Cabeçalho + Filtros -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-nexa-cyan bg-nexa-cyan/10 px-3.5 py-1.5 rounded-full border border-nexa-cyan/25">
+            Soluções na Prática
+          </span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-white">
+            Sistemas desenvolvidos para <span class="text-gradient">resolver problemas reais</span>
+          </h2>
+          <p class="mt-3 text-slate-400">
+            Conheça exemplos de arquiteturas que podemos implantar e adaptar rapidamente para a realidade da sua empresa.
+          </p>
+        </div>
+
+        <!-- Filtros Interativos -->
+        <div class="flex flex-wrap gap-2" id="portfolio-filters">
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-nexa-cyan text-nexa-bg transition-all">
+            Todos os Sistemas
+          </button>
+          <button data-filter="gestao" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+            Gestão &amp; Serviços
+          </button>
+          <button data-filter="vendas" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+            Vendas &amp; Delivery
+          </button>
+          <button data-filter="financeiro" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10 transition-all">
+            Financeiro
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid dos 3 Sistemas de Demonstração -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="solutions-grid">
+
+        <!-- Solução 1: Sistema de Gestão & Ordem de Serviço -->
+        <article data-category="gestao" class="solution-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <!-- Preview Visual Simulado -->
+            <div class="relative h-48 bg-gradient-to-br from-[#0F1E3A] to-[#0A1122] p-5 border-b border-white/10 overflow-hidden">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-nexa-cyan/20 text-nexa-cyan font-mono text-[11px] font-semibold">ARKBIT OS PRO</span>
+                <span class="font-mono text-xs text-slate-400">#OS-2048</span>
+              </div>
+              <!-- Mini Cards Internos -->
+              <div class="space-y-2.5">
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-white">Manutenção Preventiva #104</p>
+                    <p class="text-[11px] text-slate-400">Técnico: Carlos M. • Hoje, 14:30</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono text-[10px]">CONCLUÍDA</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-white">Instalação &amp; Setup #105</p>
+                    <p class="text-[11px] text-slate-400">Aguardando aprovação do cliente</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px]">EM ANDAMENTO</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conteúdo do Card -->
+            <div class="p-7">
+              <h3 class="text-xl font-bold text-white mb-2.5">Sistema de Gestão &amp; Ordem de Serviço</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Ideal para assistências técnicas, oficinas e prestadores de serviço. Controle clientes, status de atendimento, garantia, estoque de peças e envio de O.S. por WhatsApp.
+              </p>
+              <ul class="space-y-1.5 text-xs text-slate-300 font-mono">
+                <li class="flex items-center gap-2"><span class="text-nexa-cyan">✓</span> Impressão de O.S. em PDF e Cupom</li>
+                <li class="flex items-center gap-2"><span class="text-nexa-cyan">✓</span> Histórico completo por cliente</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Ações do Card -->
+          <div class="px-7 pb-7 pt-2 flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/5531972148479?text=Ol%C3%A1%20Arkbit%20Sistemas!%20Tenho%20interesse%20no%20*Sistema%20de%20Gest%C3%A3o%20%26%20Ordem%20de%20Servi%C3%A7o*.%20Quero%20um%20sistema%20assim!"
+               target="_blank" rel="noopener noreferrer"
+               class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-nexa-bg bg-gradient-to-r from-nexa-cyan to-nexa-blue hover:brightness-110 transition-all">
+              Quero um sistema assim
+            </a>
+            <button onclick="openModal('os')" class="px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+              Detalhes
+            </button>
+          </div>
+        </article>
+
+        <!-- Solução 2: Plataforma de Delivery & Pedidos Online -->
+        <article data-category="vendas" class="solution-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <!-- Preview Visual Simulado -->
+            <div class="relative h-48 bg-gradient-to-br from-[#161B3A] to-[#0B1021] p-5 border-b border-white/10 overflow-hidden">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-nexa-blue/20 text-nexa-blue font-mono text-[11px] font-semibold">ARKBIT DELIVERY</span>
+                <span class="font-mono text-xs text-emerald-400">● 12 Pedidos Ativos</span>
+              </div>
+              <div class="space-y-2.5">
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-white">Pedido #892 • Combo Executivo</p>
+                    <p class="text-[11px] text-slate-400">PIX Confirmado • R$ 68,90</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-nexa-cyan/20 text-nexa-cyan font-mono text-[10px]">PREPARANDO</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-semibold text-white">Notificação Automática WhatsApp</p>
+                    <p class="text-[11px] text-slate-400">"Seu pedido saiu para entrega!"</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono text-[10px]">ENVIADO</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Conteúdo do Card -->
+            <div class="p-7">
+              <h3 class="text-xl font-bold text-white mb-2.5">Plataforma de Delivery &amp; Pedidos Online</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Cardápio ou catálogo digital próprio sem taxas abusivas de aplicativos. Painel de pedidos em tempo real, cálculo de entrega e atualização automática no WhatsApp.
+              </p>
+              <ul class="space-y-1.5 text-xs text-slate-300 font-mono">
+                <li class="flex items-center gap-2"><span class="text-nexa-cyan">✓</span> Zero comissão por venda realizada</li>
+                <li class="flex items-center gap-2"><span class="text-nexa-cyan">✓</span> Painel cozinha / expedição ao vivo</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Ações do Card -->
+          <div class="px-7 pb-7 pt-2 flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/5531972148479?text=Ol%C3%A1%20Arkbit%20Sistemas!%20Tenho%20interesse%20na%20*Plataforma%20de%20Delivery%20%26%20Pedidos%20Online*.%20Quero%20um%20sistema%20assim!"
+               target="_blank" rel="noopener noreferrer"
+               class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-nexa-bg bg-gradient-to-r from-nexa-cyan to-nexa-blue hover:brightness-110 transition-all">
+              Quero um sistema assim
+            </a>
+            <button onclick="openModal('delivery')" class="px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+              Detalhes
+            </button>
+          </div>
+        </article>
+
+        <!-- Solução 3: Sistema de Controle Financeiro & Fluxo de Caixa -->
+        <article data-category="financeiro" class="solution-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between reveal">
+          <div>
+            <!-- Preview Visual Simulado -->
+            <div class="relative h-48 bg-gradient-to-br from-[#0B2229] to-[#0A1120] p-5 border-b border-white/10 overflow-hidden">
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-400 font-mono text-[11px] font-semibold">ARKBIT FINANÇAS</span>
+                <span class="font-mono text-xs text-slate-400">DRE &amp; Caixa</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                  <p class="text-[10px] text-slate-400">Receitas (Mês)</p>
+                  <p class="font-mono text-sm font-bold text-emerald-400">R$ 48.250,00</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10">
+                  <p class="text-[10px] text-slate-400">Lucro Líquido</p>
+                  <p class="font-mono text-sm font-bold text-nexa-cyan">+34,8%</p>
+                </div>
+              </div>
+              <div class="p-2 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between text-[11px]">
+                <span class="text-slate-300">Contas a pagar hoje:</span>
+                <span class="font-mono text-emerald-400">Tudo em dia ✓</span>
+              </div>
+            </div>
+
+            <!-- Conteúdo do Card -->
+            <div class="p-7">
+              <h3 class="text-xl font-bold text-white mb-2.5">Controle Financeiro &amp; Fluxo de Caixa</h3>
+              <p class="text-sm text-slate-400 leading-relaxed mb-4">
+                Dashboard intuitivo para acompanhamento de entradas e saídas, contas a pagar e receber, centros de custo e relatórios gerenciais em um clique.
+              </p>
+              <ul class="space-y-1.5 text-xs text-slate-300 font-mono">
+                <li class="flex items-center gap-2"><span class="text-nexa-cyan">✓</span> Gráficos visuais e projeção de saldo</li>
+                <li class="flex items-center gap-2"><span class="text-nexa-cyan">✓</span> Exportação rápida para Excel e PDF</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Ações do Card -->
+          <div class="px-7 pb-7 pt-2 flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/5531972148479?text=Ol%C3%A1%20Arkbit%20Sistemas!%20Tenho%20interesse%20no%20*Sistema%20de%20Controle%20Financeiro%20%26%20Fluxo%20de%20Caixa*.%20Quero%20um%20sistema%20assim!"
+               target="_blank" rel="noopener noreferrer"
+               class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-nexa-bg bg-gradient-to-r from-nexa-cyan to-nexa-blue hover:brightness-110 transition-all">
+              Quero um sistema assim
+            </a>
+            <button onclick="openModal('financeiro')" class="px-4 py-3 rounded-xl text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+              Detalhes
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. SEÇÃO DIFERENCIAIS ("POR QUE A ARKBIT SISTEMAS?")
+  ========================================================= -->
+  <section id="diferenciais" class="relative py-24 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="font-mono text-xs uppercase tracking-widest text-nexa-cyan bg-nexa-cyan/10 px-3.5 py-1.5 rounded-full border border-nexa-cyan/25">
+          Nosso Compromisso
+        </span>
+        <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-white">
+          Por que escolher a <span class="text-gradient">Arkbit Sistemas?</span>
+        </h2>
+        <p class="mt-4 text-slate-400">
+          Não entregamos apenas código. Entregamos tranquilidade, velocidade e parceria estratégica para o crescimento da sua empresa.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Diferencial 1 -->
+        <div class="glass-card rounded-3xl p-6 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-nexa-cyan/10 text-nexa-cyan flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Segurança Avançada</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Proteção de dados com criptografia SSL, backups automáticos e controle rigoroso de permissões por usuário.
+          </p>
+        </div>
+
+        <!-- Diferencial 2 -->
+        <div class="glass-card rounded-3xl p-6 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-nexa-blue/10 text-nexa-blue flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">100% Responsivo</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Seu site ou sistema funciona com fluidez total em celulares, tablets e computadores, de onde você estiver.
+          </p>
+        </div>
+
+        <!-- Diferencial 3 -->
+        <div class="glass-card rounded-3xl p-6 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Alta Velocidade</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Código limpo e otimizado para carregamento instantâneo, garantindo melhor experiência ao usuário e destaque no Google.
+          </p>
+        </div>
+
+        <!-- Diferencial 4 -->
+        <div class="glass-card rounded-3xl p-6 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Suporte Humano Direto</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Nada de robôs intermináveis. Você fala diretamente com quem entende e desenvolve o seu projeto pelo WhatsApp.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. SEÇÃO DE CONTATO & ORÇAMENTO RÁPIDO
+  ========================================================= -->
+  <section id="contato" class="relative py-24 bg-[#090E1A] border-t border-white/5 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Informações de Contato (5 cols) -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <span class="font-mono text-xs uppercase tracking-widest text-nexa-cyan bg-nexa-cyan/10 px-3.5 py-1.5 rounded-full border border-nexa-cyan/25">
+            Vamos Conversar
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+            Pronto para tirar o seu <span class="text-gradient">projeto do papel?</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed">
+            Preencha o formulário rápido ao lado ou clique diretamente no nosso WhatsApp. Analisamos a sua necessidade e apresentamos a melhor solução tecnológica para o seu negócio.
+          </p>
+
+          <!-- Card de Telefone / WhatsApp Clicável -->
+          <a href="https://wa.me/5531972148479?text=Ol%C3%A1%20Arkbit%20Sistemas!%20Gostaria%20de%20conversar%20sobre%20um%20projeto."
+             target="_blank" rel="noopener noreferrer"
+             class="block p-5 rounded-2xl bg-[#0E1629] border border-nexa-cyan/30 hover:border-nexa-cyan transition-all group">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-nexa-cyan uppercase">WhatsApp &amp; Atendimento Direto</p>
+                <p class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">(31) 97214-8479</p>
+                <p class="text-xs text-slate-400 mt-0.5">Clique para iniciar uma conversa agora</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Formulário Inteligente que Redireciona para o WhatsApp (7 cols) -->
+        <div class="lg:col-span-7 reveal">
+          <div class="glass-card rounded-3xl p-7 sm:p-10">
+            <h3 class="text-xl font-bold text-white mb-2">Solicitar Orçamento Rápido</h3>
+            <p class="text-sm text-slate-400 mb-6">
+              Preencha os dados abaixo e enviaremos sua solicitação formatada direto para o nosso WhatsApp.
+            </p>
+
+            <form id="whatsapp-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="nome" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Seu Nome *</label>
+                  <input type="text" id="nome" name="nome" required placeholder="Ex: João Silva"
+                         class="w-full px-4 py-3.5 rounded-xl bg-[#070B14] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-nexa-cyan transition-colors" />
+                </div>
+                <div>
+                  <label for="empresa" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Empresa / Negócio</label>
+                  <input type="text" id="empresa" name="empresa" placeholder="Ex: Silva Comércio"
+                         class="w-full px-4 py-3.5 rounded-xl bg-[#070B14] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-nexa-cyan transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="tipo" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Tipo de Projeto *</label>
+                <select id="tipo" name="tipo"
+                        class="w-full px-4 py-3.5 rounded-xl bg-[#070B14] border border-white/15 text-white focus:outline-none focus:border-nexa-cyan transition-colors">
+                  <option value="Criação de Site Profissional">Criação de Site Profissional / Landing Page</option>
+                  <option value="Sistema Web Sob Medida">Sistema Web Sob Medida (Gestão, O.S., Financeiro)</option>
+                  <option value="Plataforma de Delivery / Pedidos">Plataforma de Delivery / Pedidos Online</option>
+                  <option value="Automação & Integrações">Automação &amp; Integrações com WhatsApp</option>
+                  <option value="Outro Projeto">Outro Projeto Personalizado</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="mensagem" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Conte um pouco sobre sua ideia *</label>
+                <textarea id="mensagem" name="mensagem" rows="3" required placeholder="Descreva brevemente o que você precisa para sua empresa..."
+                          class="w-full px-4 py-3.5 rounded-xl bg-[#070B14] border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-nexa-cyan transition-colors resize-none"></textarea>
+              </div>
+
+              <!-- Mensagem de feedback visual (sem alert) -->
+              <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm">
+                Redirecionando para o WhatsApp da Arkbit Sistemas...
+              </div>
+
+              <button type="submit"
+                      class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl text-base font-bold text-nexa-bg bg-gradient-to-r from-nexa-cyan to-nexa-blue hover:brightness-110 transition-all shadow-[0_0_25px_rgba(0,229,255,0.3)]">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                Enviar Mensagem no WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. RODAPÉ COMPLETO
+  ========================================================= -->
+  <footer class="relative bg-[#050810] border-t border-white/10 pt-14 pb-10 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+
+        <!-- Marca e Descrição -->
+        <div class="space-y-4">
+          <a href="#inicio" class="flex items-center gap-3">
+            <div class="w-9 h-9 flex items-center justify-center rounded-xl bg-nexa-cyan/15 border border-nexa-cyan/40">
+              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 25L16 7L25 25" stroke="#00E5FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M10.5 19H21.5" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>
+                <rect x="14.2" y="22.5" width="3.6" height="3.6" rx="1" fill="#00E5FF"/>
+                <circle cx="25" cy="8" r="2.1" fill="#00E5FF"/>
+              </svg>
+            </div>
+            <span class="text-lg font-extrabold tracking-tight text-white">
+              ARKBIT <span class="text-nexa-cyan">SISTEMAS</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Desenvolvimento de sites profissionais, sistemas web sob medida e automações inteligentes para empresas que buscam alta performance.
+          </p>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Navegação</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#inicio" class="hover:text-nexa-cyan transition-colors">Início</a></li>
+            <li><a href="#servicos" class="hover:text-nexa-cyan transition-colors">Serviços</a></li>
+            <li><a href="#solucoes" class="hover:text-nexa-cyan transition-colors">Soluções &amp; Portfólio</a></li>
+            <li><a href="#diferenciais" class="hover:text-nexa-cyan transition-colors">Diferenciais</a></li>
+            <li><a href="#contato" class="hover:text-nexa-cyan transition-colors">Solicitar Orçamento</a></li>
+          </ul>
+        </div>
+
+        <!-- Contato Direto -->
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Contato Direto</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li>
+              <a href="https://wa.me/5531972148479" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white font-semibold hover:text-nexa-cyan transition-colors">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                WhatsApp: (31) 97214-8479
+              </a>
+            </li>
+            <li>Atendimento em todo o Brasil (100% Online)</li>
+            <li class="font-mono text-xs text-nexa-cyan">Segunda a Sábado • 08h às 19h</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Direitos Autorais -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="current-year"></span> Arkbit Sistemas. Todos os direitos reservados.</p>
+        <p class="font-mono">Tecnologia &amp; Arquitetura Digital</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       8. BOTÃO FLUTUANTE FIXO DO WHATSAPP
+  ========================================================= -->
+  <a href="https://wa.me/5531972148479?text=Ol%C3%A1%20Arkbit%20Sistemas!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Falar com a Arkbit Sistemas no WhatsApp"
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-4 py-3.5 rounded-full shadow-2xl whatsapp-pulse transition-transform hover:scale-105 group">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span class="hidden sm:inline text-sm pr-1">Orçamento Rápido</span>
+  </a>
+
+  <!-- =========================================================
+       MODAL DE DETALHES DAS SOLUÇÕES
+  ========================================================= -->
+  <div id="solution-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-lg rounded-3xl bg-[#0D1424] border border-nexa-cyan/40 p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeModal()" aria-label="Fechar Modal" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <span id="modal-tag" class="font-mono text-xs text-nexa-cyan uppercase tracking-wider">Módulo Arkbit</span>
+      <h3 id="modal-title" class="text-2xl font-extrabold text-white mt-1 mb-3">Título do Sistema</h3>
+      <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed mb-5">Descrição detalhada.</p>
+      <div class="bg-[#070B14] rounded-2xl p-4 border border-white/10 mb-6">
+        <p class="font-mono text-xs text-nexa-cyan mb-2">RECURSOS INCLUSOS:</p>
+        <ul id="modal-features" class="space-y-2 text-sm text-slate-300"></ul>
+      </div>
+      <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+         class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-nexa-bg bg-gradient-to-r from-nexa-cyan to-nexa-blue hover:brightness-110 transition-all">
+        Solicitar Demonstração no WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERATIVIDADE, FILTROS, MODAL E WHATSAPP
+  ========================================================= -->
+  <script>
+    // 1. Ano Atual no Rodapé
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 2. Menu Mobile Hambúrguer
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function toggleMobileMenu() {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', toggleMobileMenu));
+
+    // 3. Simulação Interativa no Painel Hero
+    const simulateBtn = document.getElementById('simulate-btn');
+    const terminalStatus = document.getElementById('terminal-status');
+
+    if (simulateBtn) {
+      simulateBtn.addEventListener('click', () => {
+        const events = [
+          '⚡ Novo pedido sincronizado via WhatsApp (34ms)',
+          '✓ Lead capturado no site e enviado ao CRM (29ms)',
+          '⚡ Pagamento PIX confirmado • Painel atualizado (41ms)',
+          '✓ Agendamento confirmado com o cliente (36ms)'
+        ];
+        const randEvent = events[Math.floor(Math.random() * events.length)];
+        terminalStatus.textContent = randEvent;
+      });
+    }
+
+    // 4. Filtro das Soluções / Portfólio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const solutionCards = document.querySelectorAll('.solution-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Atualiza estilo ativo dos botões
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-nexa-cyan', 'text-nexa-bg');
+          b.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        });
+        btn.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
+        btn.classList.add('bg-nexa-cyan', 'text-nexa-bg');
+
+        const filter = btn.getAttribute('data-filter');
+        solutionCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 5. Modal de Detalhes dos Sistemas
+    const solutionsData = {
+      os: {
+        tag: 'ARKBIT OS PRO • GESTÃO & SERVIÇOS',
+        title: 'Sistema de Gestão & Ordem de Serviço',
+        desc: 'Desenvolvido para eliminar planilhas e papéis perdidos. Gerencie cada etapa do atendimento desde a entrada do equipamento ou agendamento até a entrega e faturamento.',
+        features: [
+          'Cadastro rápido de clientes, veículos ou equipamentos',
+          'Abertura e acompanhamento de Ordem de Serviço por status',
+          'Envio de resumo e aprovação de orçamento direto no WhatsApp',
+          'Controle de estoque de peças e comissão de técnicos',
+          'Acesso pelo celular ou computador com níveis de permissão'
+        ],
+        whatsappText: 'Olá Arkbit Sistemas! Gostaria de ver uma demonstração do Sistema de Gestão & Ordem de Serviço.'
+      },
+      delivery: {
+        tag: 'ARKBIT DELIVERY • VENDAS ONLINE',
+        title: 'Plataforma de Delivery & Pedidos Online',
+        desc: 'Tenha o seu próprio canal de vendas digital com a identidade da sua marca, sem pagar comissões por pedido para marketplaces.',
+        features: [
+          'Cardápio ou catálogo digital moderno e ultra rápido no celular',
+          'Painel de recebimento de pedidos em tempo real com alerta sonoro',
+          'Cálculo automático de taxa de entrega por bairro ou distância',
+          'Notificação automática ao cliente via WhatsApp a cada etapa',
+          'Relatório de produtos mais vendidos e faturamento diário'
+        ],
+        whatsappText: 'Olá Arkbit Sistemas! Gostaria de ver uma demonstração da Plataforma de Delivery & Pedidos Online.'
+      },
+      financeiro: {
+        tag: 'ARKBIT FINANÇAS • GESTÃO EMPRESARIAL',
+        title: 'Sistema de Controle Financeiro & Fluxo de Caixa',
+        desc: 'Tenha clareza total sobre a saúde financeira do seu negócio com indicadores visuais simples e relatórios prontos para tomada de decisão.',
+        features: [
+          'Controle completo de contas a pagar e contas a receber',
+          'Categorização de receitas, despesas fixas e variáveis',
+          'Dashboard com gráficos de lucro líquido e fluxo diário',
+          'Alertas de vencimentos e conciliação simplificada',
+          'Exportação de relatórios gerenciais em PDF e Excel'
+        ],
+        whatsappText: 'Olá Arkbit Sistemas! Gostaria de ver uma demonstração do Sistema de Controle Financeiro & Fluxo de Caixa.'
+      }
+    };
+
+    const modal = document.getElementById('solution-modal');
+    const modalTag = document.getElementById('modal-tag');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalFeatures = document.getElementById('modal-features');
+    const modalWhatsappLink = document.getElementById('modal-whatsapp-link');
+
+    function openModal(key) {
+      const item = solutionsData[key];
+      if (!item) return;
+
+      modalTag.textContent = item.tag;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.desc;
+      modalFeatures.innerHTML = item.features
+        .map(f => `<li class="flex items-start gap-2"><span class="text-nexa-cyan font-bold">✓</span><span>${f}</span></li>`)
+        .join('');
+      modalWhatsappLink.href = `https://wa.me/5531972148479?text=${encodeURIComponent(item.whatsappText)}`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // 6. Formulário de Contato -> Envio Formatado para WhatsApp
+    const whatsappForm = document.getElementById('whatsapp-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    whatsappForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const empresa = document.getElementById('empresa').value.trim();
+      const tipo = document.getElementById('tipo').value;
+      const mensagem = document.getElementById('mensagem').value.trim();
+
+      let texto = `Olá *Arkbit Sistemas*! Gostaria de solicitar um orçamento.\n\n`;
+      texto += `*Nome:* ${nome}\n`;
+      if (empresa) texto += `*Empresa:* ${empresa}\n`;
+      texto += `*Projeto:* ${tipo}\n`;
+      texto += `*Detalhes:* ${mensagem}`;
+
+      formFeedback.classList.remove('hidden');
+
+      const url = `https://wa.me/5531972148479?text=${encodeURIComponent(texto)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // 7. Animação Suave ao Rolar a Página (IntersectionObserver)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 8. FUNDO ANIMADO HTML5 CANVAS: REDE DE CONEXÕES BRILHANTES
+    (function initNetworkCanvas() {
+      const canvas = document.getElementById('network-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const mouse = { x: null, y: null, radius: 175 };
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        createParticles();
+      });
+
+      let particles = [];
+
+      function createParticles() {
+        particles = [];
+        // Quantidade adaptável ao tamanho da tela para manter 60fps
+        const count = Math.min(85, Math.floor((width * height) / 16000));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+            size: Math.random() * 2 + 1.1,
+            isCyan: Math.random() > 0.35
+          });
+        }
+      }
+
+      function animateNetwork() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          // Desenha o nó luminoso
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.isCyan ? 'rgba(0, 229, 255, 0.75)' : 'rgba(59, 130, 246, 0.75)';
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = p.isCyan ? '#00E5FF' : '#3B82F6';
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // Conecta partículas próximas entre si
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < 145) {
+              const alpha = (1 - dist / 145) * 0.35;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(0, 229, 255, ${alpha})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+
+          // Conecta partículas ao cursor do mouse com brilho intenso
+          if (mouse.x !== null && mouse.y !== null) {
+            const mdx = p.x - mouse.x;
+            const mdy = p.y - mouse.y;
+            const mDist = Math.hypot(mdx, mdy);
+
+            if (mDist < mouse.radius) {
+              const mAlpha = (1 - mDist / mouse.radius) * 0.75;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(0, 229, 255, ${mAlpha})`;
+              ctx.lineWidth = 1.3;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animateNetwork);
+      }
+
+      createParticles();
+      animateNetwork();
+    })();
+  </script>
+</body>
+</html>
