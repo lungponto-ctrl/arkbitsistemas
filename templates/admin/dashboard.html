@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel · Arkbit Sistemas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/80 sticky top-0 z-10 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Arkbit Sistemas</p>
+        <h1 class="text-xl font-bold text-white">Gestão de Projetos e Credenciais</h1>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <a
+          href="{{ url_for('create_project') }}"
+          class="rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm px-4 py-2 transition"
+        >
+          + Novo projeto
+        </a>
+        <a
+          href="{{ url_for('home') }}"
+          class="rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm px-3.5 py-2 transition"
+        >
+          Site público
+        </a>
+        <form method="POST" action="{{ url_for('admin_logout') }}" class="inline">
+          <button
+            type="submit"
+            class="rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 text-sm px-3.5 py-2 transition cursor-pointer"
+          >
+            Sair
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-2">
+          {% for category, message in messages %}
+            <div class="px-4 py-2.5 rounded-xl text-sm border
+              {% if category == 'danger' %}bg-red-950/60 border-red-800 text-red-200
+              {% elif category == 'warning' %}bg-amber-950/60 border-amber-800 text-amber-200
+              {% elif category == 'success' %}bg-emerald-950/60 border-emerald-800 text-emerald-200
+              {% else %}bg-slate-900 border-slate-800 text-slate-200{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Filtros e busca -->
+    <form method="GET" action="{{ url_for('admin_dashboard') }}" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-4 gap-3">
+      <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        placeholder="Buscar cliente, sistema ou usuário..."
+        class="rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+      />
+
+      <select
+        name="hosting"
+        class="rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+      >
+        <option value="">Todas as hospedagens</option>
+        {% for h in hostings %}
+          <option value="{{ h }}" {% if hosting_filter == h %}selected{% endif %}>{{ h }}</option>
+        {% endfor %}
+      </select>
+
+      <select
+        name="status"
+        class="rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500"
+      >
+        <option value="">Todos os status</option>
+        <option value="Ativo" {% if status_filter == 'Ativo' %}selected{% endif %}>Ativo</option>
+        <option value="Em teste" {% if status_filter == 'Em teste' %}selected{% endif %}>Em teste</option>
+        <option value="Pausado" {% if status_filter == 'Pausado' %}selected{% endif %}>Pausado</option>
+      </select>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="submit"
+          class="flex-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium text-sm py-2 px-3 transition cursor-pointer"
+        >
+          Filtrar
+        </button>
+        <a
+          href="{{ url_for('admin_dashboard') }}"
+          class="rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-300 text-sm py-2 px-3 transition"
+        >
+          Limpar
+        </a>
+      </div>
+    </form>
+
+    <!-- Tabela de projetos -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 bg-slate-950/60 text-slate-400 text-xs uppercase tracking-wider">
+              <th class="py-3.5 px-4">Cliente</th>
+              <th class="py-3.5 px-4">Site / Sistema</th>
+              <th class="py-3.5 px-4">Hospedagem</th>
+              <th class="py-3.5 px-4">Usuário</th>
+              <th class="py-3.5 px-4">Senha</th>
+              <th class="py-3.5 px-4">Status</th>
+              <th class="py-3.5 px-4 text-right">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80">
+            {% for p in projects %}
+              <tr class="hover:bg-slate-800/40 align-top">
+                <td class="py-3.5 px-4 font-semibold text-white">
+                  {{ p.client_name }}
+                  {% if p.notes %}
+                    <p class="text-xs font-normal text-slate-400 mt-1 max-w-xs">{{ p.notes }}</p>
+                  {% endif %}
+                </td>
+                <td class="py-3.5 px-4">
+                  <div class="font-medium text-slate-100">{{ p.project_name }}</div>
+                  {% if p.access_url %}
+                    <a
+                      href="{{ p.access_url }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs text-emerald-400 hover:underline break-all"
+                    >
+                      {{ p.access_url }}
+                    </a>
+                  {% endif %}
+                </td>
+                <td class="py-3.5 px-4 text-slate-300">{{ p.hosting_provider }}</td>
+                <td class="py-3.5 px-4 font-mono text-xs text-slate-200">{{ p.username or '—' }}</td>
+                <td class="py-3.5 px-4">
+                  {% if p.encrypted_password %}
+                    <div class="flex items-center gap-2">
+                      <span id="pwd-{{ p.id }}" class="font-mono text-xs text-slate-400">••••••••</span>
+                      <button
+                        type="button"
+                        onclick="togglePassword({{ p.id }})"
+                        class="text-xs px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-emerald-300 transition cursor-pointer"
+                      >
+                        Ver
+                      </button>
+                    </div>
+                  {% else %}
+                    <span class="text-xs text-slate-500">—</span>
+                  {% endif %}
+                </td>
+                <td class="py-3.5 px-4">
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium
+                    {% if p.status == 'Ativo' %}bg-emerald-950 text-emerald-300 border border-emerald-800
+                    {% elif p.status == 'Em teste' %}bg-amber-950 text-amber-300 border border-amber-800
+                    {% else %}bg-slate-800 text-slate-300 border border-slate-700{% endif %}">
+                    {{ p.status }}
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-2">
+                    <a
+                      href="{{ url_for('edit_project', project_id=p.id) }}"
+                      class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 transition"
+                    >
+                      Editar
+                    </a>
+                    <form
+                      method="POST"
+                      action="{{ url_for('delete_project', project_id=p.id) }}"
+                      onsubmit="return confirm('Excluir este registro?');"
+                      class="inline"
+                    >
+                      <button
+                        type="submit"
+                        class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 border border-red-800/70 text-xs text-red-200 transition cursor-pointer"
+                      >
+                        Excluir
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="7" class="py-10 px-4 text-center text-slate-400">
+                  Nenhum projeto encontrado. Clique em <strong>+ Novo projeto</strong> para cadastrar o primeiro.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const revealedState = {};
+
+    async function togglePassword(projectId) {
+      const el = document.getElementById(`pwd-${projectId}`);
+      if (!el) return;
+
+      if (revealedState[projectId]) {
+        el.textContent = "••••••••";
+        el.classList.remove("text-emerald-300");
+        el.classList.add("text-slate-400");
+        revealedState[projectId] = false;
+        return;
+      }
+
+      try {
+        const res = await fetch(`/painel/projeto/${projectId}/senha`, {
+          method: "POST",
+          headers: { "X-Requested-With": "XMLHttpRequest" }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        el.textContent = data.password || "—";
+        el.classList.remove("text-slate-400");
+        el.classList.add("text-emerald-300");
+        revealedState[projectId] = true;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>

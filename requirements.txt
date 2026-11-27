@@ -1,1 +1,6 @@
-flask
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+argon2-cffi
+cryptography
+python-dotenv

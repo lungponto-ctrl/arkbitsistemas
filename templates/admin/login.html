@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login · Painel Arkbit Sistemas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl">
+    <div class="mb-6">
+      <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Arkbit Sistemas</p>
+      <h1 class="text-2xl font-bold text-white mt-1">Acesso Administrativo</h1>
+      <p class="text-sm text-slate-400 mt-1">Controle interno de clientes, projetos e acessos.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-2 mb-4">
+          {% for category, message in messages %}
+            <div class="px-3 py-2 rounded-lg text-sm border
+              {% if category == 'danger' %}bg-red-950/60 border-red-800 text-red-200
+              {% elif category == 'warning' %}bg-amber-950/60 border-amber-800 text-amber-200
+              {% elif category == 'success' %}bg-emerald-950/60 border-emerald-800 text-emerald-200
+              {% else %}bg-slate-800 border-slate-700 text-slate-200{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin_login', next=request.args.get('next', '')) }}" class="space-y-4">
+      <div>
+        <label for="username" class="block text-sm font-medium text-slate-300 mb-1">Usuário</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          required
+          autocomplete="username"
+          class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          placeholder="admin"
+        />
+      </div>
+
+      <div>
+        <label for="password" class="block text-sm font-medium text-slate-300 mb-1">Senha</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          required
+          autocomplete="current-password"
+          class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          placeholder="••••••••••••"
+        />
+      </div>
+
+      <button
+        type="submit"
+        {% if blocked %}disabled{% endif %}
+        class="w-full rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold py-2.5 transition cursor-pointer"
+      >
+        {% if blocked %}Bloqueado temporariamente ({{ remaining }}s){% else %}Entrar no painel{% endif %}
+      </button>
+    </form>
+
+    <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+      <a href="{{ url_for('home') }}" class="hover:text-white transition">← Voltar ao site</a>
+      <span>Uso restrito</span>
+    </div>
+  </div>
+</body>
+</html>

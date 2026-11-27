@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if mode == 'edit' %}Editar Projeto{% else %}Novo Projeto{% endif %} · Arkbit Sistemas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900/80">
+    <div class="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <p class="text-xs uppercase tracking-wider text-emerald-400 font-semibold">Arkbit Sistemas</p>
+        <h1 class="text-xl font-bold text-white">
+          {% if mode == 'edit' %}Editar registro{% else %}Cadastrar cliente / sistema{% endif %}
+        </h1>
+      </div>
+      <a href="{{ url_for('admin_dashboard') }}" class="text-sm text-slate-300 hover:text-white">
+        ← Voltar ao painel
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-2 mb-4">
+          {% for category, message in messages %}
+            <div class="px-4 py-2.5 rounded-xl text-sm border bg-red-950/60 border-red-800 text-red-200">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="client_name" class="block text-sm font-medium text-slate-300 mb-1">Nome do cliente *</label>
+          <input
+            id="client_name"
+            name="client_name"
+            type="text"
+            required
+            value="{{ project.client_name if project else '' }}"
+            placeholder="Ex.: Bomburgão"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
+        <div>
+          <label for="project_name" class="block text-sm font-medium text-slate-300 mb-1">Nome do site ou sistema *</label>
+          <input
+            id="project_name"
+            name="project_name"
+            type="text"
+            required
+            value="{{ project.project_name if project else '' }}"
+            placeholder="Ex.: Cardápio Digital + Painel"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="hosting_provider" class="block text-sm font-medium text-slate-300 mb-1">Onde está hospedado *</label>
+          <input
+            id="hosting_provider"
+            name="hosting_provider"
+            type="text"
+            required
+            list="hosting-suggestions"
+            value="{{ project.hosting_provider if project else '' }}"
+            placeholder="Ex.: PythonAnywhere, Render, Railway"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+          <datalist id="hosting-suggestions">
+            <option value="PythonAnywhere"></option>
+            <option value="Render"></option>
+            <option value="Railway"></option>
+            <option value="Vercel"></option>
+            <option value="VPS / Cloud"></option>
+          </datalist>
+        </div>
+
+        <div>
+          <label for="status" class="block text-sm font-medium text-slate-300 mb-1">Status</label>
+          {% set current_status = project.status if project else 'Ativo' %}
+          <select
+            id="status"
+            name="status"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white focus:outline-none focus:border-emerald-500"
+          >
+            <option value="Ativo" {% if current_status == 'Ativo' %}selected{% endif %}>Ativo</option>
+            <option value="Em teste" {% if current_status == 'Em teste' %}selected{% endif %}>Em teste</option>
+            <option value="Pausado" {% if current_status == 'Pausado' %}selected{% endif %}>Pausado</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="access_url" class="block text-sm font-medium text-slate-300 mb-1">URL de acesso / site</label>
+        <input
+          id="access_url"
+          name="access_url"
+          type="url"
+          value="{{ project.access_url if project and project.access_url else '' }}"
+          placeholder="https://bomburgao.pythonanywhere.com/"
+          class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="username" class="block text-sm font-medium text-slate-300 mb-1">Usuário / login</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            value="{{ project.username if project and project.username else '' }}"
+            placeholder="Ex.: admin ou e-mail de acesso"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium text-slate-300 mb-1">
+            Senha {% if mode == 'edit' %}<span class="text-xs text-slate-400">(deixe em branco para manter a atual)</span>{% endif %}
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="text"
+            autocomplete="off"
+            placeholder="{% if mode == 'edit' %}Nova senha apenas se quiser trocar{% else %}Senha do painel/serviço{% endif %}"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="notes" class="block text-sm font-medium text-slate-300 mb-1">Observações</label>
+        <textarea
+          id="notes"
+          name="notes"
+          rows="3"
+          placeholder="Ex.: Demo enviada no WhatsApp; repositório no GitHub; detalhes de renovação..."
+          class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+        >{{ project.notes if project and project.notes else '' }}</textarea>
+      </div>
+
+      <div class="pt-2 flex items-center justify-end gap-3">
+        <a
+          href="{{ url_for('admin_dashboard') }}"
+          class="px-4 py-2.5 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800 text-sm transition"
+        >
+          Cancelar
+        </a>
+        <button
+          type="submit"
+          class="px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition cursor-pointer"
+        >
+          {% if mode == 'edit' %}Salvar alterações{% else %}Salvar projeto{% endif %}
+        </button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

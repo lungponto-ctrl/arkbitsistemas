@@ -1,1 +1,6 @@
-.venv
+.venv/
+.env
+*.db
+instance/
+.idea/
+__pycache__/
