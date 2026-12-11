@@ -1,6 +1,6 @@
 import os
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from functools import wraps
 
 from argon2 import PasswordHasher
@@ -66,6 +66,7 @@ class ClientProject(db.Model):
     username = db.Column(db.String(150), nullable=True)
     encrypted_password = db.Column(db.Text, nullable=True)
     status = db.Column(db.String(40), nullable=False, default="Ativo")
+    pythonanywhere_expires_at = db.Column(db.Date, nullable=True)
     notes = db.Column(db.Text, nullable=True)
     updated_at = db.Column(
         db.DateTime(timezone=True),
@@ -90,6 +91,11 @@ class ClientProject(db.Model):
         except (InvalidToken, ValueError, TypeError):
             return "[Erro ao descriptografar]"
 
+    def pythonanywhere_days_left(self) -> int | None:
+        if not self.pythonanywhere_expires_at:
+            return None
+        return (self.pythonanywhere_expires_at - date.today()).days
+
 
 with app.app_context():
     db.create_all()
@@ -104,6 +110,16 @@ def login_required(f):
         return f(*args, **kwargs)
 
     return decorated_function
+
+
+def _parse_date(raw_value: str) -> tuple[date | None, bool]:
+    cleaned = (raw_value or "").strip()
+    if not cleaned:
+        return None, True
+    try:
+        return date.fromisoformat(cleaned), True
+    except ValueError:
+        return None, False
 
 
 def _get_client_ip() -> str:
@@ -265,6 +281,7 @@ def admin_dashboard():
         q=q,
         hosting_filter=hosting_filter,
         status_filter=status_filter,
+        today=date.today(),
     )
 
 
@@ -279,7 +296,14 @@ def create_project():
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         status = request.form.get("status", "Ativo").strip() or "Ativo"
+        expires_at, valid_date = _parse_date(
+            request.form.get("pythonanywhere_expires_at", "")
+        )
         notes = request.form.get("notes", "").strip()
+
+        if not valid_date:
+            flash("Data de expiração do PythonAnywhere inválida.", "danger")
+            return render_template("admin/form.html", project=None, mode="create")
 
         if not client_name or not project_name or not hosting_provider:
             flash(
@@ -294,6 +318,7 @@ def create_project():
             access_url=access_url or None,
             username=username or None,
             status=status,
+            pythonanywhere_expires_at=expires_at,
             notes=notes or None,
         )
         item.set_password(password)
@@ -319,7 +344,14 @@ def edit_project(project_id: int):
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
         status = request.form.get("status", "Ativo").strip() or "Ativo"
+        expires_at, valid_date = _parse_date(
+            request.form.get("pythonanywhere_expires_at", "")
+        )
         notes = request.form.get("notes", "").strip()
+
+        if not valid_date:
+            flash("Data de expiração do PythonAnywhere inválida.", "danger")
+            return render_template("admin/form.html", project=project, mode="edit")
 
         if not client_name or not project_name or not hosting_provider:
             flash(
@@ -333,6 +365,7 @@ def edit_project(project_id: int):
         project.access_url = access_url or None
         project.username = username or None
         project.status = status
+        project.pythonanywhere_expires_at = expires_at
         project.notes = notes or None
 
         # Só atualiza a senha se o usuário preencher uma nova no campo
@@ -361,6 +394,31 @@ def delete_project(project_id: int):
 def reveal_password(project_id: int):
     project = ClientProject.query.get_or_404(project_id)
     return jsonify({"password": project.get_password()})
+
+@app.route('/exportar-backup-seguro/<chave>')
+def exportar_backup_seguro(chave):
+    if chave != '30515657Lu.':
+        return 'Acesso negado', 403
+
+    from flask import jsonify
+
+    dados_backup = {}
+    for tabela_nome, tabela in db.metadata.tables.items():
+        registros = db.session.execute(tabela.select()).mappings().all()
+        linhas = []
+        for row in registros:
+            item = {}
+            for coluna, valor in row.items():
+                if hasattr(valor, 'isoformat'):
+                    item[coluna] = valor.isoformat()
+                else:
+                    item[coluna] = valor
+            linhas.append(item)
+        dados_backup[tabela_nome] = linhas
+
+    resposta = jsonify(dados_backup)
+    resposta.headers['Content-Disposition'] = 'attachment; filename=backup_meubolso_railway.json'
+    return resposta
 
 
 if __name__ == "__main__":
